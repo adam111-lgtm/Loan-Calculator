@@ -1,0 +1,125 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+body {
+  background-color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #1e293b;
+  position: relative;
+  height: 100vh;
+}
+.container {
+  max-width: 600px;
+  width: 90%;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+}
+.container > * :not(.lighting,.result) {
+  width: fit-content;
+  margin: 0 auto 10px;
+}
+.lighting {
+  position: relative;
+  top: 10px;
+  left: 90%;
+  width: 30px;
+  height: 15px;
+  background-color: black;
+  border-radius: 10px;
+  padding: 10px;
+}
+.lighting::after{
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 1px;
+    width: 15px;
+    height: 15px;
+    background-color: #fff;
+    border-radius: 50%;
+    transition: left 0.3s linear;
+}
+/* .lighting:hover::after {
+    left: 15px;
+} */
+h1 {
+  text-align: center;
+  margin: 0 auto 20px;
+  width: fit-content;
+}
+input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+input[type="submit"],
+input[type="reset"] {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: #059669;
+  color: #fff;
+  cursor: pointer;
+}
+.footer {
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  text-align: center; 
+  text-transform: capitalize;
+}
+hr {
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 20px 0;
+}
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* background-color: #313842;
+  color: white; */
+  border-radius: 10px;
+}
+.result {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  margin: 0 auto 10px;
+  padding: 10px;
+  width: 80%;
+
+}
+@media (max-width: 600px) {
+  body {
+    height: fit-content;
+  }
+}
+.lighting.active::after {
+    left: 15px;
+}
+
+body.dark-theme {
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+body.dark-theme .container {
+    background-color: #1e293b;
+    color: #f8fafc;
+}
+
+body.dark-theme input[type="number"] {
+    background-color: #334155;
+    color: #fff;
+    border: 1px solid #475569;
+}
